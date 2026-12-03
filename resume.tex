@@ -5,7 +5,7 @@
 \pdfgentounicode=1
 
 % ---------- PACKAGES ----------
-\usepackage[margin=20mm]{geometry}
+\usepackage[margin=18mm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern} % A more modern alternative to the default Computer Modern font.
 \usepackage[hidelinks]{hyperref} % For clickable links without distracting borders.
@@ -15,6 +15,7 @@
 \usepackage{xcolor} % For using colors.
 \usepackage{tabularx} % For tables with columns that automatically adjust their width.
 \usepackage{ragged2e} % For better text justification.
+\usepackage{needspace} % Keep headings with their first lines.
 
 % ---------- GLOBAL STYLES ----------
 \setlength{\parindent}{0pt} % No indentation for paragraphs.
@@ -27,7 +28,8 @@
     topsep=2pt,
     partopsep=0pt,
     itemsep=2pt,
-    parsep=0pt
+    parsep=0pt,
+    before=\raggedright
 }
 
 % Section title formatting for a clean, professional look.
@@ -53,126 +55,99 @@
 \titlespacing*{\subsubsection}{0pt}{6pt}{3pt} % Spacing: left, before, after.
 
 % ---------- DOCUMENT ----------
+\newcommand{\role}[3]{\Needspace{4\baselineskip}\noindent\textbf{#1} \textbar{} \textit{#2} \hfill #3\par}
+
 \begin{document}
+\raggedright
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
 
 % ===== HEADER =====
 \begin{center}
     {\Huge \bfseries Lawind Ismail}
-    \vspace{5pt}
+    \vspace{6pt}
 
-    \textit{Melbourne, VIC} \\
-    \vspace{3pt}
-    \href{mailto:lawind.ismail@gmail.com}{lawind.ismail@gmail.com} \,|\,
-    \href{https://www.linkedin.com/in/lawind}{linkedin.com/in/lawind} \\
-    \href{https://github.com/lawindismail}{github.com/lawindismail} \,|\,
-    \textit{0477 119 068}
+    Melbourne, VIC \,|\, 0477 119 068 \,|\,
+    \href{mailto:lawind.ismail@gmail.com}{lawind.ismail@gmail.com} \\
+    \vspace{2pt}
+    \href{https://www.linkedin.com/in/lawind}{linkedin.com/in/lawind} \,|\,
+    \href{https://github.com/lawindismail}{github.com/lawindismail}
 \end{center}
 
 % ===== PROFESSIONAL SUMMARY =====
 \section{Professional Summary}
-\justifying
-Hands-on mechatronics engineer with strong creativity, critical thinking, and a passion for problem-solving. I have worked on diverse set of projects such as programming micro-controllers to create custom communication protocols, integrating BMS into PCB's and developing fully functional mechanical assemblies in CAD. I am confident using a diverse set of engineering tools, including open-source alternatives. I thrive in collaborative settings, and a quick learner. I am seeking an engineering role in Melbourne, Australia; graduating at the end of 2025. Bilingual in English and Kurdish (Sorani).
+I am a Project Engineer at Stolway, delivering custom HVAC and refrigeration equipment, including IECEx hazardous-area units, from sales handover to despatch. I work closely with production, design, sales and suppliers, and when something slows the team down, I fix it, whether that is a recurring fault on the laser cutter or hours of manual planning that software can do in under a minute. I hold a First Class Honours degree in mechatronics engineering from RMIT, am as comfortable on the factory floor as in selection software or code, and speak English and Kurdish (Sorani).
+
+% ===== WORK EXPERIENCE =====
+\section{Work Experience}
+\role{Project Engineer}{Stolway, Epping VIC}{May 2026--Present}
+\noindent\textit{IECEx-certified designer and manufacturer of custom HVAC and refrigeration equipment for oil \& gas, marine and research clients.}
+\begin{itemize}
+    \item Own engineering and procurement on custom HVAC/R units for ConocoPhillips (APLNG), CSIRO and Storemasta, including contracts over \$2M, taking each job from sales handover through manufacture and factory acceptance testing to client handover.
+    \item Worked with production and suppliers to put the CSIRO unit on track to despatch \textbf{about 5 weeks ahead of its contract date} (24 weeks from drawing approval). With no stock anywhere in Australia, sourced a compressor valve quoted at 24 weeks from overseas, along with coils carrying a specialist coating that no Australian applicator offers.
+    \item Run the company SharePoint and registers under the QMS; wrote procedures for the ISO audit and supported a client audit by Saudi Aramco. Reverse engineered legacy Exchange public folders so the workflows built on them carry over to SharePoint Online.
+    \item Developed software that sorts DXF parts by material and thickness, counts quantities against the schedule and adds etch layers, turning \textbf{3--4 hours} of manual laser planning into \textbf{under a minute}.
+    \item Worked with production to trace why every laser-cut hole was 0.1\,mm out, a fault that meant every hole was being drilled out by hand; fixed it, saving about \textbf{200 factory hours per unit}, and wrote a procedure to stop it recurring.
+    \item Run procurement, job costing and stock control in the ERP system, and carried out the vendor assessments that set up the supply chain for the new Melbourne factory.
+    \item Support other project engineers with documentation on their jobs (UGL, QatarEnergy, Australian Antarctic Division), and proposed documenting internal processes so new starters are not left to learn them the hard way.
+    \item Stopped a compressor from being ordered on a flawed selection: it flagged low superheat, its capacity figures disagreed between documents, and accessories were missing from the BOM.
+    \item Make compressor, coil and valve selections in-house and review P\&IDs and BOMs, including for IECEx hazardous-area (AS/NZS 60079) units.
+\end{itemize}
+
+\vspace{6pt}
+\role{Hardware Engineer}{DataFarm Technologies, Melbourne}{Nov 2023--May 2026}
+\noindent\textit{Agtech start-up building soil sensors that upload real-time farm data to the cloud.}
+\begin{itemize}
+    \item Planned sprints and assigned tasks in Jira across the firmware, electronics and mechanical work.
+    \item Wrote low-level C/C++ firmware for the ESP32, using multithreading (PThreads) and sleep-state power management to cut power draw.
+    \item Designed hardware in Onshape and SOLIDWORKS to DFMA principles, with engineering drawings to AS 1101.
+    \item Designed schematics and PCBs in Altium Designer, and built BOMs for feasibility costing and PCBA supplier quotes.
+    \item Selected materials using ANSYS Granta Selector, and managed version control in Git and GitHub.
+\end{itemize}
+
+\vspace{6pt}
+\role{Delivery Driver (Contract)}{Thermo Trade, Melbourne}{Mar 2026--Apr 2026}
+\noindent\textit{Trade supplier of HVAC equipment and materials.}
+\begin{itemize}
+    \item Delivered HVAC equipment, ducting, copper and consumables to trade customers across Melbourne.
+    \item Operated an electric stacker forklift for loading and warehouse work.
+\end{itemize}
+
+% ===== EDUCATION =====
+\section{Education}
+\textbf{Bachelor of Engineering (Advanced Manufacturing \& Mechatronics) (Honours)} \hfill 2023--2025 \\
+RMIT University, Melbourne \\
+\textit{First Class Honours \,|\, WAM 81 \,|\, Final-year GPA 3.8}
+
+\vspace{4pt}
+\noindent\textbf{Capstone project with Sutton Tools:} automated inspection and sorting cell for HSS drill bits
+\begin{itemize}
+    \item Built a system to replace manual inspection of drill bits, keeping pace with the 30-second CNC cycle.
+    \item Trained an unsupervised anomaly detection model (PaDiM, ConvNeXt-Tiny) that reached 0.9994 AUROC and 0.9894 F1-score on surface and geometric defects.
+    \item Wrote ESP32 FreeRTOS firmware that tracks four parts at once through loading, cleaning, inspection and sorting, and designed the 4-station rotary indexing fixture in Onshape.
+\end{itemize}
 
 % ===== SKILLS =====
 \section{Skills}
-{ % Group to keep the arraystretch change local to this table
-\renewcommand{\arraystretch}{1.4} % Increase vertical spacing between rows
-\begin{tabularx}{\textwidth}{@{} >{\bfseries}l X @{}}
-    Systems Programming \& Software: & C, C++, Python, MATLAB, Simulink, AVR Assembly, Multithreaded Processing (PThreads), Git (GitHub), Linux, Visual Studio Code \\
-    Embedded Systems \& IoT: & ESP-IDF, PlatformIO, Arduino, Microchip Studio / Atmel Studio, Micro-controllers (ESP32, Arduino Uno, ATMEGA32A), Custom Protocol Development, LoRa, Mesh Network Communication, Mobile Networks (4G/5G SIM), IIoT (Industrial IoT) \\
-    Electronics \& PCB Design: & Circuit Design, PCB Design, Altium Designer, KiCAD, Antenna Design, Electrical Circuit Theory \\
-    Mechanical \& Manufacturing: & SOLIDWORKS, Onshape, FreeCAD, Autodesk Inventor, Fusion 360, Technical Drawings (AS 1101), Sheet Metal Design, 3D Printing, Slicer Softwares (OrcaSlicer, Cura), Z-SUITE, CNC Machining (G-code/NC-code), DFMA/DFM/DFA, LEAN (Toyota Production System), Engineering Dynamics \& Statics, Materials Engineering, Materials Science \\
-    Automation, Controls \& Simulation: & Finite Element Analysis (FEA), Topology Optimisation (SOLIDWORKS \& nTop), ANSYS Granta Selector, Rockwell Arena, Control Systems, PLC (Programmable Logic Controllers), NI MyRIO, NI LabVIEW \\
-    Project Management \& Tools: & Jira, Agile Methodology, Microsoft Project, Gantt Project, Microsoft Teams, Google Workplace, Microsoft Office 365 \\
-    Professional Skills: & Microsoft Excel, Data Analytics, Engineering Mathematics, Linear Programming (Linear Optimization), Bill of Materials (BOM)  \\
-    Soft Skills: & Communication, Teamwork, Active listening, Adaptability, Creativity, Reliable, Leadership, Time Management \\
+{
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{} >{\bfseries}l >{\raggedright\arraybackslash}X @{}}
+    HVAC/R Engineering & Compressor, coil and valve selection (Copeland Select, Danfoss Coolselector, Super Radiator Coils), refrigerant selection, P\&ID and BOM review, IOM manuals, spare parts lists \\
+    Standards \& Compliance & IECEx and AS/NZS 60079 hazardous areas, ISO QMS procedures and audits, corrective actions (CARs), AS 1101 drawings, OHS \\
+    Project Delivery & Sales handover, scheduling, procurement schedules, cost tracking, variations, RFQs, vendor assessment, FAT, ITRs, punch lists \\
+    Business Systems & ERP (purchasing, inventory, job costing), SharePoint Online, Microsoft Planner, Microsoft 365, Excel \\
+    CAD \& Manufacturing & SOLIDWORKS, Onshape, Fusion 360, Inventor, sheet metal design, SigmaNEST, laser cutting, CNC (G-code), DFMA, Lean \\
+    Software \& Electronics & C, C++, Python, MATLAB, HTML/JavaScript, ESP32, PLCs, Altium Designer, KiCad, Git, Linux \\
 \end{tabularx}
-} % End the group
-
-% ===== EDUCATION =====
-\section{Education \& Qualifications}
-\textbf{RMIT University} \hfill {2023--2025} \\
-Bachelor of Engineering (Advanced Manufacturing \& Mechatronics) (Honours) \\
-\textit{Graduated with First Class Honours; Weighted Average Mark (WAM): 81; Final Year GPA: 3.8}
-\newpage % This is because work experience is in the final line of page one
-% ===== WORK EXPERIENCE =====
-\section{Work Experience}
-\textbf{Hardware Engineer} \textbar{} \textit{DataFarm (Startup)} \hfill
-\vspace{-8pt} % Reduces the space above the date
-\begin{flushright}
-    {Nov 2023--Present}
-\end{flushright}
-\vspace{-8pt} % Reduces the space below the date
-\textit{DataFarm streamlines agricultural data collection for farmers via compact soil sensors and a network that uploads real-time data to the cloud.}
-\begin{itemize}
-    \item Planned sprints and assigned tasks in Jira; maintained traceability across firmware, electronics, and mechanical workstreams.
-    \item Engineered low-level systems firmware in C/C++ for ESP32 architecture; utilized multithreaded processing (PThreads) and optimized sleep-state power management for resource-constrained hardware.
-    \item Built consumer-grade hardware in Onshape and SOLIDWORKS using DFMA principles; authored Engineering Drawings conforming to AS1101.
-    \item Performed materials selection with ANSYS Granta Selector; produced comparative Ashby charts to justify down-selects.
-    \item Designed schematics and PCBs in Altium Designer; created BOMs for economic feasibility analysis and supplier PCBA quotes.
-    \item Managed version control using Git and GitHub; enforced branch strategy and code reviews across the team.
-\end{itemize}
-
-% ===== NOTABLE UNIVERSITY PROJECTS =====
-\section{Notable University Projects}
-\subsection{Industrial Automation System --- Capstone with Sutton Tools Pty Ltd}
-\begin{itemize}
-    \item Developed an end-to-end automated defect detection and feeder system for HSS drill bits to replace manual inspection, matching the 30-second CNC manufacturing cycle.
-    \item Implemented an unsupervised \textbf{Machine Learning pipeline using the PaDiM framework} with a \textbf{ConvNeXt-Tiny backbone}; achieved a \textbf{0.9994 AUROC} and \textbf{0.9894 F1-score} in identifying surface anomalies and geometric defects.
-    \item Engineered ESP32 firmware using \textbf{FreeRTOS} to manage a mutex-protected queue, tracking four physical parts simultaneously through loading, cleaning, inspection, and sorting stations.
-    \item Designed a \textbf{4-station rotary indexing fixture} in Onshape, utilizing a NEMA 17 stepper motor with a 4:1 gear ratio and a spring-loaded mechanism for stabilized 360$^\circ$ drill rotation during imaging.
-    \item Developed a robust communication handshake (GPIO/Serial) between the ESP32 controller and a Raspberry Pi inference engine to synchronize multi-view image capture with mechanical motion.
-    \item Integrated physical classification hardware, including a servo-actuated diverter and a magnetic drop-gate, to automate the binning of parts based on real-time ML inference results.
-    \item Applied digital signal processing (rolling median filters) to Hall-effect sensor data to ensure reliable part detection in high-vibration industrial environments.
-\end{itemize}
-
-\subsection{Robotic Gripper Project}
-\begin{itemize}
-    \item Designed and fabricated a fractal-inspired robotic gripper achieving 50 N gripping force while handling delicate objects (100\% success rate with eggs).
-    \item Developed automated control algorithms using closed-loop PID logic to regulate robotic actuation with $\pm 0.5$ mm precision; calibrated load cells to $\pm 0.1$ N and IR sensors to $\pm 2$ mm.
-    \item Modelled 15 precision CAD components in Onshape; optimised geometry for strength and gentle manipulation.
-    \item Conducted iterative FEA in ANSYS Workbench; added reinforcements in critical stress zones to prevent failure during gripping.
-    \item Led a cross-functional team of 5 through an 8-week rapid prototyping cycle; delivered the prototype 2 weeks ahead of schedule.
-\end{itemize}
-
-\subsection{Advanced Manufacturing \& Design (Topology Optimisation)}
-\begin{itemize}
-    \item Redesigned a hydraulic manifold for additive manufacturing in Onshape, achieving 88.7\% volume reduction (364,868 mm\textsuperscript{3} $\rightarrow$ 41,245 mm\textsuperscript{3}) and 46 g final mass while preserving interfaces.
-    \item Optimised internal channel network with curved, self-supporting pathways (overhangs $< 80^\circ$) to minimise pressure drops and eliminate supports; maintained 1.5 mm minimum wall thickness in high-stress zones.
-    \item Applied DFAM: build orientation analysis and structural reinforcements enabled support-free FDM printing; benchmarked parameters (e.g., cooling and speed).
-    \item Performed hand calculations for hole positioning, connectivity mapping, and volumetric analysis; produced detailed channel diameter/coordinate tables.
-    \item Fabricated prototypes on an ELEGOO Neptune 3 Pro (eSun PLA, 215$^\circ$C, 60 mm/s); achieved 0.15 mm dimensional accuracy with \textasciitilde 4 h print time.
-    \item Led CAD modelling and 3D printing in a 6-person team; owned final report, documentation, and design evaluation.
-\end{itemize}
-
-\subsection{Buck Converter PCB Design Project}
-\begin{itemize}
-    \item Engineered and simulated a 12 V $\rightarrow$ 5 V, 2 A step-down buck converter in Altium Designer; selected R/C values from first principles.
-    \item Verified load-step and frequency response in simulation; achieved voltage ripple $< 50$ mV\textsubscript{pp} and efficiency $> 90$\% at full load.
-    \item Produced a two-layer PCB with DFM rules: dedicated 1.5 mm$^2$ copper pour for power planes vs. 0.3 mm$^2$ signal traces; passed all DRCs.
-    \item Assembled SMT components on a 100 $\times$ 100 mm PCB; minimised parasitic inductance in switching loops; validated regulation within $\pm 3$\%.
-    \item Conformed to IPC standards: IPC-2221, IPC-2222, IPC-7351, IPC-4101; authored a technical report comparing simulation vs. experimental data and recommending an optimised output filter.
-\end{itemize}
-
-\subsection{Mechanical Evaluation of Titanium Metamaterials}
-Executed cyclic compressive loading on Ti-6Al-4V lattice specimens (per Noronha et al., 2025); captured load--displacement at 50 Hz with synchronised high-speed video.
-\begin{itemize}
-    \item Characterised stress--strain over six cycles (5--40\% strain): toe-region settling, linear elasticity ($\le$ 10\%), ductile plasticity (15--25\%), delayed fracture initiation ($\sim 30$\%).
-    \item Quantified damage accumulation via modulus degradation (16.93 GPa $\rightarrow$ 6.21 GPa) and yield strength progression (0.47 MPa $\rightarrow$ 0.86 MPa).
-    \item Benchmarked against cubic and TPMS gyroid lattices: $\ge 52$\% increase in maximum strain capacity (35\% vs. $\le 23$\%) and shift from brittle collapse to ductile failure.
-    \item Analysed energy absorption/compliance with spreadsheets and curve fitting; reported enhanced damage tolerance for aerospace, automotive, and biomedical use cases.
-    \item Authored a standalone technical report covering methodology, results, and design implications.
-\end{itemize}
+}
 
 % ===== REFERENCES =====
 \section{References}
-\begin{flushleft}
-    \begin{tabular}{@{}lll@{}}
-        Arijana Kekoc & Student at RMIT University & 0457 195 599 \\
-        Dr. Amirali Khodadadian Gostar  & Senior Lecturer at RMIT University  & 0432 568 428 \\
-        Dhanuka Amarasinghe & Student at RMIT University & 0416 312 460 \\
-        Mohnish Deshpande & Software Engineer at DataFarm Technologies & 0480 136 857 \\
-    \end{tabular}
-\end{flushleft}
+\begin{tabularx}{\textwidth}{@{}l X r@{}}
+    \textbf{Nixon Davis} & Senior Project Engineer, Stolway & 0432 388 284 \\
+    \textbf{Issac Alappatt} & Design Engineer, Stolway & 0402 446 805 \\
+    \textbf{Elias Tokhi} & Former Mechanical Engineer, DataFarm Technologies & 0415 759 328 \\
+    \textbf{Dr Amirali K. Gostar} & Senior Lecturer, RMIT University & 0416 312 460 \\
+\end{tabularx}
 
 \end{document}
